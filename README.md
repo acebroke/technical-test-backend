@@ -115,21 +115,17 @@ npm run test
 
 ## 🧰 Structure indicative
 ```
-src/
- ┣ routes/
- ┃ ┣ auth.routes.ts
- ┃ ┣ products.routes.ts
- ┃ ┣ orders.routes.ts
- ┃ ┗ admin.routes.ts
- ┣ services/
- ┃ ┣ auth.service.ts
- ┃ ┣ product.service.ts
- ┃ ┣ order.service.ts
- ┃ ┗ admin.service.ts
- ┣ prisma/
- ┃ ┣ schema.prisma
- ┃ ┗ seed.ts
- ┗ index.ts
+project/
+├─ prisma/
+│  ├─ schema.prisma
+│  └─ migrations/
+├─ src/
+│  ├─ index.ts
+│  └─ ...
+├─ package.json
+├─ Dockerfile
+├─ docker-compose.yml
+└─ .env(.example)
 ```
 
 ---
