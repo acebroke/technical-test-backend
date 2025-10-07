@@ -22,6 +22,25 @@ await app.register(redis, {
   url: env.REDIS_URL 
 });
 
+// Add content type parser for Stripe webhooks (raw body needed)
+app.addContentTypeParser(
+  'application/json',
+  { parseAs: 'buffer' },
+  (req, body, done) => {
+    if (req.url === '/orders/webhook') {
+      done(null, body);
+    } else {
+      try {
+        const json = JSON.parse(body.toString());
+        done(null, json);
+      } catch (err: any) {
+        err.statusCode = 400;
+        done(err, undefined);
+      }
+    }
+  }
+);
+
 app.get('/health', async () => ({ ok: true }));
 
 registerRoutes(app);
