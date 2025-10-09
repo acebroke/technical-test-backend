@@ -19,7 +19,7 @@ model User {
 model Product {
   id           String   @id @default(cuid())
   name         String
-  price_cents  Int
+  price_MAD  Int
   stock        Int      @default(0)
   active       Boolean  @default(true)
   createdAt    DateTime @default(now())
@@ -30,7 +30,7 @@ model Order {
   id          String      @id @default(cuid())
   userId      String
   user        User        @relation(fields: [userId], references: [id])
-  total_cents Int
+  total_MAD Int
   status      OrderStatus @default(PENDING)
   createdAt   DateTime    @default(now())
   items       OrderItem[]
@@ -43,7 +43,7 @@ model OrderItem {
   productId        String
   product          Product @relation(fields: [productId], references: [id])
   qty              Int
-  unit_price_cents Int
+  unit_price_MAD Int
 }
 
 enum Role {
