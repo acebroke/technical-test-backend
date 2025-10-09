@@ -14,6 +14,8 @@ export const env = {
   DATABASE_URL: getEnv("DATABASE_URL"),
   REDIS_URL: getEnv("REDIS_URL", "redis://redis:6379"),
   STRIPE_SECRET_KEY: getEnv("STRIPE_SECRET_KEY"),
+  STRIPE_WEBHOOK_SECRET: getEnv("STRIPE_WEBHOOK_SECRET"),
   ADMIN_EMAIL: getEnv("ADMIN_EMAIL"),
   ADMIN_PASSWORD: getEnv("ADMIN_PASSWORD"),
+  APP_URL: getEnv("APP_URL", "http://localhost:3000"),
 };
